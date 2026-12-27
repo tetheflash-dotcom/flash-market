@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FLASH MARKET | فروشگاه محصولات نمایشی</title>
+<style>
+:root{--bg:#071426;--panel:#102640;--blue:#1688ff;--green:#32e6a1;--text:#eef7ff;--muted:#a9bfd3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#123d69 0,#071426 42%,#050d18 100%);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+header{padding:28px 16px 20px;text-align:center;background:linear-gradient(130deg,#0c3158,#071426);border-bottom:1px solid #1c4264}
+.logo{font-size:12px;letter-spacing:3px;color:var(--green)}h1{margin:10px 0;font-size:27px}header p{color:var(--muted);font-size:13px;line-height:2;margin:8px auto;max-width:620px}
+.wrap{max-width:1050px;margin:auto;padding:20px 14px 90px}.notice{background:#102b40;border:1px solid #23634f;color:#c9ffea;padding:12px 14px;border-radius:14px;font-size:12px;line-height:2;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:linear-gradient(160deg,#143452,#0b1c30);border:1px solid #234867;border-radius:20px;padding:17px;box-shadow:0 12px 28px #0005}
+.symbol{height:64px;width:64px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(145deg,#1688ff,#32e6a1);font-weight:bold;font-size:22px;color:#031629}
+.card h3{margin:13px 0 7px;font-size:16px}.desc{font-size:12px;color:var(--muted);line-height:1.9;min-height:44px}
+.price{font-size:14px;color:var(--green);font-weight:bold;margin:12px 0}
+button,.btn{border:0;border-radius:14px;padding:12px 15px;background:linear-gradient(120deg,#28d99a,#8affc9);color:#06251d;font-weight:bold;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}
+.secondary{background:#163957;color:#eaf7ff;border:1px solid #2d6384}
+.panel{display:none;margin-top:20px;background:#0d2035;border:1px solid #2a5475;border-radius:20px;padding:18px}
+.panel h2{font-size:18px;margin-top:0}.muted{color:var(--muted);font-size:12px;line-height:2}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+select,input{background:#071726;color:white;border:1px solid #315573;border-radius:11px;padding:11px;max-width:100%}
+label{font-size:12px;color:#c9d9e8}.total{font-size:19px;color:var(--green);font-weight:bold}
+.steps{background:#102b40;padding:13px;border-radius:13px;line-height:2;font-size:13px;margin:12px 0}
+#preview{max-width:180px;display:none;border-radius:12px;margin-top:10px}
+footer{text-align:center;color:#7892aa;font-size:11px;padding:20px}
+.support{position:fixed;left:16px;bottom:16px;border-radius:50px;padding:14px 17px;box-shadow:0 7px 25px #0008}
+small{color:#9bb2c7}
+</style>
+</head>
+<body>
+<header><div class="logo">FLASH MARKET</div><h1>فروشگاه محصولات دیجیتال نمایشی</h1>
+<p>محصول موردنظر را انتخاب کن، بسته دلخواهت را ببین و مراحل پرداخت کارت‌به‌کارت و ارسال رسید را دنبال کن.</p></header>
+<main class="wrap">
+<div class="notice">توضیح شفاف: تمام مواردی که با عنوان «فلش / نمایشی» عرضه می‌شوند صرفاً آیتم نمایشی و کلکسیونی هستند؛ ارزش پولی، قابلیت خرج‌کردن، انتقال واقعی، بازخرید یا تبدیل به دارایی واقعی ندارند.</div>
+<div class="grid" id="products"></div>
+<section class="panel" id="order">
+<h2 id="productTitle">ثبت سفارش</h2><p class="muted" id="productDesc"></p>
+<div class="row"><label for="package">بسته از پیش تعیین‌شده:</label><select id="package"></select></div>
+<div class="row"><span>مبلغ قابل پرداخت:</span><span class="total" id="total"></span></div>
+<div class="steps"><b>روش پرداخت کارت‌به‌کارت</b><br>۱) مبلغ دقیق بالا را از موبایل‌بانکت پرداخت کن.<br>۲) تصویر رسید را در بخش زیر انتخاب کن.<br>۳) برای پیگیری سفارش، به آیدی پشتیبانی تلگرام مراجعه کن. رسید در این نسخه فقط روی همین دستگاه پیش‌نمایش می‌شود و خودکار برای فروشنده ارسال نمی‌شود.</div>
+<div class="row"><div><label>شماره کارت مقصد</label><br><b id="cardNo">شماره کارت را مدیر وارد کند</b></div></div>
+<div class="row"><div><label>نام صاحب کارت</label><br><b id="cardOwner">نام صاحب کارت را مدیر وارد کند</b></div></div>
+<div class="row"><label for="receipt">بارگذاری تصویر رسید:</label><input id="receipt" type="file" accept="image/*"></div>
+<img id="preview" alt="پیش‌نمایش رسید">
+<div class="row"><button id="goTelegram" type="button">مراجعه به پشتیبانی تلگرام</button><button class="secondary" type="button" onclick="document.getElementById('order').style.display='none'">بستن</button></div>
+<small>برای راه‌اندازی واقعیِ دریافت رسید و نمایش سفارش‌ها روی دستگاه مدیر، اتصال به فضای ذخیره‌سازی/بک‌اند لازم است.</small>
+</section>
+<section class="panel" style="display:block;margin-top:20px">
+<h2>تنظیمات فروشگاه</h2><p class="muted">اطلاعات زیر را در همین مرورگر وارد کن؛ برای انتشار عمومی باید مقادیر را در نسخه نهایی تنظیم کرد.</p>
+<div class="row"><label>آیدی تلگرام پشتیبانی</label><input id="tg" value="@hobab_server"></div>
+<div class="row"><label>شماره کارت</label><input id="cardInput" placeholder="شماره کارت ۱۶ رقمی"></div>
+<div class="row"><label>نام صاحب کارت</label><input id="ownerInput" placeholder="نام صاحب حساب"></div>
+<button id="saveSettings">ذخیره تنظیمات در این دستگاه</button>
+</section>
+</main>
+<a class="btn support" id="supportLink" href="https://t.me/hobab_server" target="_blank" rel="noopener">پشتیبانی تلگرام</a>
+<footer>FLASH MARKET · نسخه نمایشی فروشگاه</footer>
+<script>
+const items=[
+{name:"تتر فلش عادی و نمایشی",symbol:"USDT",desc:"آیتم نمایشی؛ غیرقابل خرج، انتقال یا بازخرید.",packs:[["بسته ۱",500000],["بسته ۲",900000],["بسته ۳",1500000]]},
+{name:"تتر فلش غیرمتمرکز نمایشی",symbol:"USDT",desc:"نسخه نمایشی و کلکسیونی؛ فاقد ارزش مالی.",packs:[["بسته ۱",700000],["بسته ۲",1200000],["بسته ۳",2000000]]},
+{name:"تتر فلش متمرکز نمایشی",symbol:"USDT",desc:"صرفاً نمایشی؛ قابل استفاده به‌عنوان پول یا اعتبار شرط‌بندی نیست.",packs:[["بسته ۱",700000],["بسته ۲",1200000],["بسته ۳",2000000]]},
+{name:"کانترکت غیرمتمرکز",symbol:"WEB3",desc:"خدمات/نمونه نمایشی قرارداد هوشمند؛ جزئیات باید پیش از سفارش مشخص شود.",packs:[["بررسی اولیه",500000],["نمونه ساده",1500000],["سفارشی",3000000]]},
+{name:"کانترکت متمرکز",symbol:"WEB3",desc:"خدمات/نمونه نمایشی قرارداد هوشمند؛ جزئیات باید پیش از سفارش مشخص شود.",packs:[["بررسی اولیه",500000],["نمونه ساده",1500000],["سفارشی",3000000]]},
+{name:"اتریوم فلش نمایشی",symbol:"ETH",desc:"آیتم نمایشی؛ فاقد ارزش واقعی و قابلیت انتقال یا خرج.",packs:[["بسته ۱",600000],["بسته ۲",1100000],["بسته ۳",1800000]]},
+{name:"بیت‌کوین فلش نمایشی",symbol:"BTC",desc:"آیتم نمایشی؛ غیرقابل خرج، انتقال یا بازخرید.",packs:[["بسته ۱",600000],["بسته ۲",1100000],["بسته ۳",1800000]]}
+];
+let selected=0;
+const fmt=n=>new Intl.NumberFormat('fa-IR').format(n)+' تومان';
+const grid=document.getElementById('products');
+items.forEach((p,i)=>{const el=document.createElement('article');el.className='card';el.innerHTML=`<div class="symbol">${p.symbol}</div><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price">شروع از ${fmt(p.packs[0][1])}</div><button type="button" onclick="openProduct(${i})">مشاهده بسته‌ها</button>`;grid.appendChild(el)});
+function openProduct(i){selected=i;const p=items[i];document.getElementById('order').style.display='block';document.getElementById('productTitle').textContent=p.name;document.getElementById('productDesc').textContent=p.desc;const s=document.getElementById('package');s.innerHTML='';p.packs.forEach((x,j)=>{let o=document.createElement('option');o.value=j;o.textContent=x[0]+' — '+fmt(x[1]);s.appendChild(o)});updateTotal();document.getElementById('order').scrollIntoView({behavior:'smooth'});}
+function updateTotal(){document.getElementById('total').textContent=fmt(items[selected].packs[+document.getElementById('package').value][1]);}
+document.getElementById('package').addEventListener('change',updateTotal);
+document.getElementById('receipt').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('لطفاً فایل تصویری انتخاب کن.');return}const r=new FileReader();r.onload=()=>{const p=document.getElementById('preview');p.src=r.result;p.style.display='block'};r.readAsDataURL(f)});
+function settings(){const tg=(document.getElementById('tg').value||'@hobab_server').trim().replace(/^@/,'');document.getElementById('supportLink').href='https://t.me/'+tg;document.getElementById('cardNo').textContent=document.getElementById('cardInput').value||'شماره کارت را مدیر وارد کند';document.getElementById('cardOwner').textContent=document.getElementById('ownerInput').value||'نام صاحب کارت را مدیر وارد کند';document.getElementById('goTelegram').onclick=()=>{const p=items[selected],pack=p.packs[+document.getElementById('package').value];const msg=encodeURIComponent('سلام، برای سفارش «'+p.name+'» با بسته «'+pack[0]+'» و مبلغ '+fmt(pack[1])+' پیام می‌دهم. رسید را برای بررسی ارسال می‌کنم.');window.open('https://t.me/'+tg+'?text='+msg,'_blank')}}
+document.getElementById('saveSettings').onclick=()=>{localStorage.setItem('fm_tg',document.getElementById('tg').value);localStorage.setItem('fm_card',document.getElementById('cardInput').value);localStorage.setItem('fm_owner',document.getElementById('ownerInput').value);settings();alert('تنظیمات در همین مرورگر ذخیره شد.')};
+document.getElementById('tg').value=localStorage.getItem('fm_tg')||'@hobab_server';document.getElementById('cardInput').value=localStorage.getItem('fm_card')||'';document.getElementById('ownerInput').value=localStorage.getItem('fm_owner')||'';settings();
+</script>
+</body></html>
